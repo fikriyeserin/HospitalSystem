@@ -1,0 +1,31 @@
+@model AppointmentCreateViewModel
+@{
+    ViewData["Title"] = "Create Appointment";
+    var timeSlots = new[] { "09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "13:00", "13:30", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30" };
+}
+<h1>Book Appointment</h1>
+<form asp-action="Create" method="post" class="form-card">
+    <input type="hidden" asp-for="DoctorId" />
+    <input type="hidden" asp-for="DoctorName" />
+    <div asp-validation-summary="ModelOnly" class="validation"></div>
+    <p><strong>Doctor:</strong> @Model.DoctorName</p>
+
+    <label asp-for="AppointmentDate"></label>
+    <input asp-for="AppointmentDate" type="date" min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+    <span asp-validation-for="AppointmentDate" class="validation"></span>
+
+    <label asp-for="TimeSlot"></label>
+    <select asp-for="TimeSlot">
+        @foreach (var slot in timeSlots)
+        {
+            <option value="@slot">@slot</option>
+        }
+    </select>
+    <span asp-validation-for="TimeSlot" class="validation"></span>
+
+    <label asp-for="Note"></label>
+    <textarea asp-for="Note" placeholder="Optional note for the doctor"></textarea>
+    <span asp-validation-for="Note" class="validation"></span>
+    <button type="submit">Create Appointment</button>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

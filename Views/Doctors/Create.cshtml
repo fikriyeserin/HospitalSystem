@@ -1,0 +1,36 @@
+@model Doctor
+@{
+    ViewData["Title"] = "Add Doctor";
+}
+<h1>Add Doctor</h1>
+<form asp-action="Create" method="post" enctype="multipart/form-data" class="form-card">
+    <div asp-validation-summary="ModelOnly" class="validation"></div>
+
+    <label asp-for="FullName"></label>
+    <input asp-for="FullName" placeholder="Dr. Name Surname" />
+    <span asp-validation-for="FullName" class="validation"></span>
+
+    <label asp-for="Specialty"></label>
+    <input asp-for="Specialty" placeholder="Cardiology" />
+    <span asp-validation-for="Specialty" class="validation"></span>
+
+    <label asp-for="HospitalName"></label>
+    <input asp-for="HospitalName" readonly />
+    <span asp-validation-for="HospitalName" class="validation"></span>
+
+    <label asp-for="Biography"></label>
+    <textarea asp-for="Biography" placeholder="Short biography"></textarea>
+    <span asp-validation-for="Biography" class="validation"></span>
+
+    <label>Doctor Photo</label>
+    <input type="file" name="photo" accept="image/*" />
+    <p class="hint">You can upload jpg, png, jpeg or webp. If you do not upload a photo, the default image is used.</p>
+    <input asp-for="ImageUrl" type="hidden" />
+
+    <button type="submit">Save Doctor</button>
+    <a asp-action="Index">Back to Doctors</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,19 @@
+@model Doctor
+@{
+    ViewData["Title"] = "Delete Doctor";
+}
+<h1>Delete Doctor</h1>
+<div class="form-card">
+    <div asp-validation-summary="ModelOnly" class="validation"></div>
+    <img src="@(Model.ImageUrl ?? "/images/doctors/default.svg")" alt="@Model.FullName" class="doctor-photo" />
+    <h2>@Model.FullName</h2>
+    <p><strong>@Model.Specialty</strong></p>
+    <p>@Model.HospitalName</p>
+    <p>@Model.Biography</p>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit">Delete</button>
+        <a asp-action="Index">Cancel</a>
+    </form>
+</div>

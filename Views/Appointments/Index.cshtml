@@ -1,0 +1,37 @@
+@model IEnumerable<Appointment>
+@{
+    ViewData["Title"] = "My Appointments";
+}
+<h1>My Appointments</h1>
+@if (!Model.Any())
+{
+    <p>You do not have any appointments yet.</p>
+}
+else
+{
+<table>
+    <thead>
+        <tr><th>Doctor</th><th>Date</th><th>Note</th><th>Status</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Doctor?.FullName</td>
+            <td>@item.AppointmentDate.ToString("dd.MM.yyyy HH:mm")</td>
+            <td>@item.Note</td>
+            <td>@item.Status</td>
+            <td>
+                @if (item.Status != "Cancelled")
+                {
+                    <form asp-action="Cancel" method="post" class="inline-form">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button type="submit">Cancel</button>
+                    </form>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+}

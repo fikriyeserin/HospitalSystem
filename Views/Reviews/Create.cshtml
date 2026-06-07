@@ -1,0 +1,24 @@
+@model ReviewCreateViewModel
+@{
+    ViewData["Title"] = "Write Review";
+}
+<h1>Write Review</h1>
+<form asp-action="Create" method="post" class="form-card">
+    <input type="hidden" asp-for="DoctorId" />
+    <input type="hidden" asp-for="DoctorName" />
+    <p><strong>Doctor:</strong> @Model.DoctorName</p>
+    <label asp-for="Rating"></label>
+    <select asp-for="Rating">
+        <option value="5">5 - Excellent</option>
+        <option value="4">4 - Good</option>
+        <option value="3">3 - Average</option>
+        <option value="2">2 - Poor</option>
+        <option value="1">1 - Very Poor</option>
+    </select>
+    <span asp-validation-for="Rating" class="validation"></span>
+    <label asp-for="Comment"></label>
+    <textarea asp-for="Comment"></textarea>
+    <span asp-validation-for="Comment" class="validation"></span>
+    <button type="submit">Submit Review</button>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

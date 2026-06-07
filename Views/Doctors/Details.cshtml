@@ -1,0 +1,40 @@
+@model Doctor
+@{
+    ViewData["Title"] = "Doctor Details";
+    var average = Model.Reviews.Any() ? Model.Reviews.Average(r => r.Rating).ToString("0.0") : "No rating";
+}
+<section class="details doctor-detail">
+    <img src="@(Model.ImageUrl ?? "/images/doctors/default.svg")" alt="@Model.FullName" class="doctor-detail-photo" />
+    <div>
+        <h1>@Model.FullName</h1>
+        <p><strong>Specialty:</strong> @Model.Specialty</p>
+        <p><strong>Hospital:</strong> @Model.HospitalName</p>
+        <p><strong>Rating:</strong> @average</p>
+        <p>@Model.Biography</p>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a class="btn" asp-controller="Appointments" asp-action="Create" asp-route-doctorId="@Model.Id">Book Appointment</a>
+            <a class="btn secondary" asp-controller="Reviews" asp-action="Create" asp-route-doctorId="@Model.Id">Write Review</a>
+        }
+        else
+        {
+            <p><a asp-controller="Account" asp-action="Login">Login</a> to book an appointment or add a review.</p>
+        }
+    </div>
+</section>
+<h2>Patient Reviews</h2>
+@if (!Model.Reviews.Any())
+{
+    <p>No reviews yet.</p>
+}
+else
+{
+    foreach (var review in Model.Reviews.OrderByDescending(r => r.CreatedAt))
+    {
+        <div class="review">
+            <strong>@review.AppUser?.FullName</strong> rated @review.Rating/5
+            <p>@review.Comment</p>
+            <small>@review.CreatedAt.ToString("dd.MM.yyyy HH:mm")</small>
+        </div>
+    }
+}

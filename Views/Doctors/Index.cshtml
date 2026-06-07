@@ -1,0 +1,43 @@
+@model IEnumerable<Doctor>
+@{
+    ViewData["Title"] = "Doctors";
+}
+<h1>Registered Doctors</h1>
+@if (User.IsInRole("Admin"))
+{
+    <p><a class="button-link" asp-action="Create">Add New Doctor</a></p>
+}
+<form method="get" class="search-box">
+    <input type="text" name="search" value="@ViewBag.Search" placeholder="Search doctor or specialty" />
+    <select name="specialty">
+        <option value="">All specialties</option>
+        @foreach (var item in ViewBag.Specialties)
+        {
+            <option value="@item" selected="@(ViewBag.Specialty == item)">@item</option>
+        }
+    </select>
+    <button type="submit">Search</button>
+</form>
+<div class="grid">
+@foreach (var doctor in Model)
+{
+    var average = doctor.Reviews.Any() ? doctor.Reviews.Average(r => r.Rating).ToString("0.0") : "No rating";
+    <article class="card doctor-card">
+        <img src="@(doctor.ImageUrl ?? "/images/doctors/default.svg")" alt="@doctor.FullName" class="doctor-photo" />
+        <h2>@doctor.FullName</h2>
+        <p><strong>@doctor.Specialty</strong></p>
+        <p>@doctor.HospitalName</p>
+        <p>Rating: @average</p>
+        <a asp-action="Details" asp-route-id="@doctor.Id">Details</a>
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-action="Edit" asp-route-id="@doctor.Id">Edit</a>
+            <a asp-action="Delete" asp-route-id="@doctor.Id">Delete</a>
+        }
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a asp-controller="Appointments" asp-action="Create" asp-route-doctorId="@doctor.Id">Book Appointment</a>
+        }
+    </article>
+}
+</div>

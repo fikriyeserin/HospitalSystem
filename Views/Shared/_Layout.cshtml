@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Hospital System</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" asp-controller="Home" asp-action="Index">CET Hospital</a>
+    <nav>
+        <a asp-controller="Doctors" asp-action="Index">Doctors</a>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a asp-controller="Appointments" asp-action="Index">My Appointments</a>
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-controller="Doctors" asp-action="Create">Add Doctor</a>
+            }
+            <span>Hello, @User.Identity.Name</span>
+            <form asp-controller="Account" asp-action="Logout" method="post" class="inline-form"><button type="submit">Logout</button></form>
+        }
+        else
+        {
+            <a asp-controller="Account" asp-action="Login">Login</a>
+            <a asp-controller="Account" asp-action="Register">Register</a>
+        }
+    </nav>
+</header>
+<main class="container">
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert">@TempData["Message"]</div>
+    }
+    @RenderBody()
+</main>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

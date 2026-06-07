@@ -1,0 +1,38 @@
+@model Doctor
+@{
+    ViewData["Title"] = "Edit Doctor";
+}
+<h1>Edit Doctor</h1>
+<form asp-action="Edit" method="post" enctype="multipart/form-data" class="form-card">
+    <div asp-validation-summary="ModelOnly" class="validation"></div>
+    <input asp-for="Id" type="hidden" />
+    <input asp-for="ImageUrl" type="hidden" />
+
+    <img src="@(Model.ImageUrl ?? "/images/doctors/default.svg")" alt="@Model.FullName" class="doctor-photo" />
+
+    <label asp-for="FullName"></label>
+    <input asp-for="FullName" />
+    <span asp-validation-for="FullName" class="validation"></span>
+
+    <label asp-for="Specialty"></label>
+    <input asp-for="Specialty" />
+    <span asp-validation-for="Specialty" class="validation"></span>
+
+    <label asp-for="HospitalName"></label>
+    <input asp-for="HospitalName" readonly />
+    <span asp-validation-for="HospitalName" class="validation"></span>
+
+    <label asp-for="Biography"></label>
+    <textarea asp-for="Biography"></textarea>
+    <span asp-validation-for="Biography" class="validation"></span>
+
+    <label>Change Photo</label>
+    <input type="file" name="photo" accept="image/*" />
+
+    <button type="submit">Update Doctor</button>
+    <a asp-action="Index">Back to Doctors</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
